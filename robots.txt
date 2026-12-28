@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ravulacharan-rc.github.io/sitemap.xml
