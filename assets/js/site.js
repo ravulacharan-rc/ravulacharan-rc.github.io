@@ -7,10 +7,12 @@
 
   // ---- menu
   var burger = document.querySelector(".burger"), nav = document.querySelector(".nav");
-  if (burger) burger.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    burger.setAttribute("aria-expanded", open);
-  });
+  function menu(open) { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); }
+  if (burger) {
+    burger.addEventListener("click", function () { menu(!nav.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target) && !burger.contains(e.target)) menu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open") && !(drop && drop.open)) { menu(false); burger.focus(); } });
+  }
   var drop = document.querySelector(".nav details");
   if (drop) {
     document.addEventListener("click", function (e) { if (!drop.contains(e.target)) drop.open = false; });
